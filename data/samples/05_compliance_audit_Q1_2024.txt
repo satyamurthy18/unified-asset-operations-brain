@@ -1,0 +1,44 @@
+REGULATORY COMPLIANCE CHECKLIST — Q1 2024
+Document ID: COMP-AUDIT-2024-Q1
+Prepared by: Quality Manager P. Nair
+Frameworks: ISO 9001, ISO 45001, OISD, PESO, Factory Act, CPCB Environmental
+
+COMPLIANCE STATUS SUMMARY:
+
+ISO 9001 — Quality Management System
+✓ Document control procedure in place (QMS-DOC-001)
+✓ Internal audit completed Jan 2024 — 2 minor findings
+✗ Management review minutes for Q4 2023 — MISSING (Gap: MRC-2024-001)
+✓ Non-conformance handling — NCR-2024-0034 logged for PMP-2041 grouting
+
+ISO 45001 — Occupational Health & Safety
+✓ Hazard identification register updated
+✓ Risk assessment for Unit 2 pump alley — current
+✗ Corrective action tracking for NM-2023-047 — overdue by 14 days (Gap: CAP-2024-002)
+✓ Emergency response plan ERP-UNIT2-001 — reviewed and current
+
+OISD Standards
+✓ Fire and gas detection systems — calibrated Jan 2024
+✓ Permit to Work system — active
+✓ Hazardous area classification drawings — current
+✗ Emergency shutdown procedure drill — last conducted 8 months ago (Gap: OISD-DRILL-001)
+
+PESO — Pressure Equipment
+✓ PMP-2041 hydro test certificate PESO/HT/2023/4412 — valid
+✓ Pressure vessel inspection schedule — current
+✗ Leak test records for Unit 2 header — incomplete for 2023 (Gap: PESO-LT-003)
+
+Factory Act, 1948
+✓ Workplace safety procedures documented
+✓ First aid stations stocked and inspected monthly
+✓ Incident reporting process — NM-2023-047 logged within 24 hours
+✗ Working hours register for contract workers — incomplete (Gap: FA-WH-004)
+
+Environmental (CPCB/SPCB)
+✓ Effluent treatment procedure — operating within limits
+✗ Emission monitoring records — missing December 2023 data (Gap: ENV-EM-005)
+✓ Waste disposal log — current
+
+AUDIT READINESS SCORE: 72% — 7 gaps identified requiring corrective action before external audit.
+
+Approved by: Manager S. Iyer | Date: 05-Mar-2024

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unified Asset &amp; Operations Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+  :root{
+    --bg:#0B1220; --panel:#121B2E; --panel-alt:#16223A; --grid-line:#1c2740; --border:#243252;
+    --text:#E8EDF4; --text-muted:#8492AC; --amber:#F2A93B; --green:#4BAF7C; --blue:#5B8DEF; --purple:#A385F7; --red:#E2574C;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 28px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/28px 100%,
+      var(--bg);
+    color:var(--text); font-family:'Inter',sans-serif; min-height:100vh;
+  }
+  header{border-bottom:1px solid var(--border); background:rgba(11,18,32,0.92); backdrop-filter:blur(6px); padding:20px 28px 0; position:sticky; top:0; z-index:30;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); margin:0 0 6px;}
+  h1{font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; margin:0 0 14px; letter-spacing:-0.01em;}
+  .stats{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+  .stat-pill{border:1px solid var(--border); background:var(--panel); border-radius:6px; padding:7px 12px; font-size:12px; display:flex; gap:7px; align-items:baseline;}
+  .stat-pill b{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:13px;}
+  .stat-pill span{color:var(--text-muted);}
+  nav{display:flex; gap:4px; border-bottom:1px solid var(--border);}
+  nav button{background:none; border:none; color:var(--text-muted); font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; padding:9px 16px; cursor:pointer; border-bottom:2px solid transparent; transition:.15s;}
+  nav button:hover{color:var(--text);}
+  nav button.active{color:var(--amber); border-bottom-color:var(--amber);}
+  main{max-width:1180px; margin:0 auto; padding:22px 28px 60px;}
+  .view{display:none;} .view.active{display:block;}
+  .dropzone{border:1.5px dashed var(--border); border-radius:10px; background:var(--panel); padding:26px; text-align:center; margin-bottom:18px; transition:.15s; cursor:pointer;}
+  .dropzone.drag{border-color:var(--amber); background:rgba(242,169,59,.06);}
+  .dropzone .lead{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; margin-bottom:4px;}
+  .dropzone .sub{font-size:12.5px; color:var(--text-muted);}
+  .dropzone input{display:none;}
+  .queue{display:flex; flex-direction:column; gap:6px; margin-bottom:18px;}
+  .qrow{display:flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--panel-alt); border-radius:7px; padding:8px 12px; font-size:12.5px;}
+  .qrow .name{flex:1; font-family:'IBM Plex Mono',monospace; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .qstatus{font-size:11px; padding:2px 8px; border-radius:10px; font-family:'IBM Plex Mono',monospace;}
+  .qstatus.working{background:rgba(91,141,239,.15); color:var(--blue);}
+  .qstatus.done{background:rgba(75,175,124,.15); color:var(--green);}
+  .qstatus.error{background:rgba(226,87,76,.15); color:var(--red);}
+  .tag{font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:600; padding:2px 7px 2px 8px; border-radius:3px; display:inline-flex; align-items:center; gap:5px; border:1px solid; white-space:nowrap; letter-spacing:.01em;}
+  .tag::before{content:''; width:4px; height:4px; border-radius:50%; background:currentColor; opacity:.8;}
+  .tag-code{color:var(--amber); border-color:rgba(242,169,59,.4); background:rgba(242,169,59,.08);}
+  .tag-regulatory{color:var(--purple); border-color:rgba(163,133,247,.4); background:rgba(163,133,247,.08);}
+  .tag-person{color:var(--green); border-color:rgba(75,175,124,.4); background:rgba(75,175,124,.08);}
+  .tag-date{color:var(--blue); border-color:rgba(91,141,239,.4); background:rgba(91,141,239,.08);}
+  .tag-email{color:#E8B4E0; border-color:rgba(232,180,224,.4); background:rgba(232,180,224,.08);}
+  .tag-money{color:#7FD8D0; border-color:rgba(127,216,208,.4); background:rgba(127,216,208,.08);}
+  .tag-document{color:var(--text-muted); border-color:var(--border); background:var(--panel-alt);}
+  .empty{border:1px dashed var(--border); border-radius:10px; padding:36px; text-align:center; color:var(--text-muted); font-size:13.5px;}
+  .suggestions{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .sugg{border:1px solid var(--border); background:var(--panel); color:var(--text-muted); font-size:12.5px; padding:8px 12px; border-radius:20px; cursor:pointer; transition:.15s;}
+  .sugg:hover{border-color:var(--amber); color:var(--text);}
+  .chat-panel{border:1px solid var(--border); border-radius:10px; background:var(--panel); min-height:420px; display:flex; flex-direction:column;}
+  .chat-log{flex:1; padding:20px; display:flex; flex-direction:column; gap:16px; overflow-y:auto; max-height:520px;}
+  .msg{max-width:78%; padding:12px 14px; border-radius:10px; font-size:14px; line-height:1.55;}
+  .msg.user{align-self:flex-end; background:var(--blue); color:#fff; border-bottom-right-radius:3px;}
+  .msg.bot{align-self:flex-start; background:var(--panel-alt); border:1px solid var(--border); border-bottom-left-radius:3px;}
+  .msg.bot .meta{display:flex; gap:10px; align-items:center; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted); flex-wrap:wrap;}
+  .conf{font-family:'IBM Plex Mono',monospace; padding:2px 7px; border-radius:3px; font-size:10.5px; font-weight:600;}
+  .conf-high{background:rgba(75,175,124,.15); color:var(--green);}
+  .conf-medium{background:rgba(242,169,59,.15); color:var(--amber);}
+  .conf-low{background:rgba(226,87,76,.15); color:var(--red);}
+  .cites{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .cite-chip{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--amber); border:1px solid rgba(242,169,59,.35); background:rgba(242,169,59,.07); padding:3px 8px; border-radius:12px; cursor:pointer; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .cite-chip:hover{background:rgba(242,169,59,.18);}
+  .thinking{display:flex; gap:4px; align-self:flex-start; padding:12px 14px;}
+  .thinking span{width:6px; height:6px; border-radius:50%; background:var(--text-muted); animation:bounce 1.2s infinite ease-in-out;}
+  .thinking span:nth-child(2){animation-delay:.15s;} .thinking span:nth-child(3){animation-delay:.3s;}
+  @keyframes bounce{0%,80%,100%{transform:translateY(0); opacity:.4;} 40%{transform:translateY(-4px); opacity:1;}}
+  .chat-input{display:flex; gap:8px; padding:14px; border-top:1px solid var(--border);}
+  .chat-input input{flex:1; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:11px 13px; border-radius:7px; font-size:14px; font-family:'Inter',sans-serif;}
+  .chat-input input:focus{outline:none; border-color:var(--amber);}
+  .chat-input button{background:var(--amber); color:#20140a; border:none; padding:0 20px; border-radius:7px; font-family:'Space Grotesk',sans-serif; font-weight:700; cursor:pointer; font-size:13.5px;}
+  .chat-input button:disabled{opacity:.4; cursor:default;}
+  .doc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px;}
+  .doc-card{border:1px solid var(--border); background:var(--panel); border-radius:9px; padding:16px; cursor:pointer; transition:.15s; position:relative;}
+  .doc-card:hover{border-color:var(--amber);}
+  .doc-card .id{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:11px; font-weight:600; text-transform:uppercase;}
+  .doc-card h3{font-family:'Space Grotesk',sans-serif; font-size:15px; margin:6px 0; line-height:1.3; word-break:break-word;}
+  .doc-card .meta{font-size:11.5px; color:var(--text-muted); display:flex; gap:10px;}
+  .doc-card .del{position:absolute; top:10px; right:10px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:15px;}
+  .doc-card .del:hover{color:var(--red);}
+  .doc-detail{border:1px solid var(--border); background:var(--panel); border-radius:10px; padding:22px; margin-bottom:18px;}
+  .doc-detail .id{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:12px; text-transform:uppercase;}
+  .doc-detail h2{font-family:'Space Grotesk',sans-serif; margin:6px 0 4px;}
+  .doc-detail .meta{color:var(--text-muted); font-size:12.5px; margin-bottom:14px;}
+  .doc-detail .body{font-size:13.5px; line-height:1.75; white-space:pre-wrap; max-height:480px; overflow-y:auto;}
+  .close-btn{float:right; background:none; border:1px solid var(--border); color:var(--text-muted); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12px;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; margin:0 0 18px; font-size:11.5px; color:var(--text-muted);}
+  .toolbar{display:flex; justify-content:flex-end; margin-bottom:10px;}
+  .clear-btn{background:none; border:1px solid var(--border); color:var(--text-muted); border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px;}
+  .clear-btn:hover{border-color:var(--red); color:var(--red);}
+  .graph-wrap{border:1px solid var(--border); background:var(--panel); border-radius:10px; overflow:hidden;}
+  #graph{display:block; width:100%; height:560px; cursor:grab;}
+  .node-label{font-family:'IBM Plex Mono',monospace; font-size:9.5px; fill:var(--text); pointer-events:none;}
+  .kg-side{padding:14px 18px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-muted); display:flex; gap:20px; flex-wrap:wrap;}
+  .kg-side b{color:var(--text); font-family:'IBM Plex Mono',monospace;}
+  .header-row{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+  .demo-btn{background:var(--green); color:#0a2014; border:none; padding:8px 16px; border-radius:7px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;}
+  .demo-btn:hover{filter:brightness(1.08);}
+  .demo-btn:disabled{opacity:.5; cursor:default;}
+  .agent-badge{font-family:'IBM Plex Mono',monospace; font-size:10px; padding:2px 8px; border-radius:3px; font-weight:600; margin-bottom:8px; display:inline-block;}
+  .agent-knowledge{background:rgba(91,141,239,.15); color:var(--blue);}
+  .agent-maintenance{background:rgba(242,169,59,.15); color:var(--amber);}
+  .agent-compliance{background:rgba(163,133,247,.15); color:var(--purple);}
+  .agent-rca{background:rgba(226,87,76,.15); color:var(--red);}
+  .agent-lessons{background:rgba(75,175,124,.15); color:var(--green);}
+  .msg.bot .answer{white-space:pre-wrap;}
+  .dash-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; margin-bottom:22px;}
+  .dash-card{border:1px solid var(--border); background:var(--panel); border-radius:10px; padding:18px;}
+  .dash-card h3{font-family:'Space Grotesk',sans-serif; font-size:14px; margin:0 0 10px; color:var(--text-muted); font-weight:600;}
+  .dash-card .big{font-family:'IBM Plex Mono',monospace; font-size:28px; color:var(--amber); font-weight:600;}
+  .agent-list{display:flex; flex-direction:column; gap:8px;}
+  .agent-row{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--panel-alt); font-size:13px;}
+  .agent-dot{width:8px; height:8px; border-radius:50%; background:var(--green);}
+  .comp-score{font-family:'IBM Plex Mono',monospace; font-size:32px; font-weight:700; color:var(--amber);}
+  .fw-card{border:1px solid var(--border); background:var(--panel); border-radius:9px; padding:16px; margin-bottom:12px;}
+  .fw-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;}
+  .fw-head h3{font-family:'Space Grotesk',sans-serif; font-size:15px; margin:0;}
+  .score-pill{font-family:'IBM Plex Mono',monospace; font-size:12px; padding:3px 10px; border-radius:12px;}
+  .score-good{background:rgba(75,175,124,.15); color:var(--green);}
+  .score-warn{background:rgba(242,169,59,.15); color:var(--amber);}
+  .score-bad{background:rgba(226,87,76,.15); color:var(--red);}
+  .gap-item{font-size:12.5px; color:var(--text-muted); padding:6px 0; border-top:1px solid var(--border);}
+  .gap-item b{color:var(--red);}
+  @media(max-width:640px){
+    header{padding:14px 16px 0;} main{padding:16px;}
+    nav{overflow-x:auto;} nav button{font-size:13px; padding:8px 12px; white-space:nowrap;}
+    .msg{max-width:92%;} .dash-grid{grid-template-columns:1fr;}
+  }
+  ::-webkit-scrollbar{width:8px;} ::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div>
+      <p class="eyebrow">AI Industrial Knowledge Intelligence — Hackathon Prototype</p>
+      <h1>Unified Asset &amp; Operations Brain</h1>
+    </div>
+    <button class="demo-btn" id="seedDemo">Load Demo Data (5 docs)</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <nav>
+    <button class="active" data-view="copilot">Expert Copilot</button>
+    <button data-view="dashboard">Dashboard</button>
+    <button data-view="compliance">Compliance</button>
+    <button data-view="docs">Document Corpus</button>
+    <button data-view="graph">Knowledge Graph</button>
+  </nav>
+</header>
+
+<main>
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.png,.jpg,.jpeg" />
+    <div class="lead">Drop documents here or click to upload</div>
+    <div class="sub">PDF · DOCX · XLSX/CSV · TXT/MD · PNG/JPG (scanned docs run through OCR automatically, server-side)</div>
+  </div>
+  <div class="queue" id="queue"></div>
+
+  <section id="view-copilot" class="view active"><div id="copilotBody"></div></section>
+  <section id="view-dashboard" class="view"><div id="dashboardBody"></div></section>
+  <section id="view-compliance" class="view"><div id="complianceBody"></div></section>
+  <section id="view-docs" class="view">
+    <div class="toolbar"><button class="clear-btn" id="clearAll">Clear all documents</button></div>
+    <div class="legend" id="legend"></div>
+    <div id="docDetailSlot"></div>
+    <div id="docGrid"></div>
+  </section>
+  <section id="view-graph" class="view"><div id="graphBody"></div></section>
+</main>
+
+<script>
+const API = '';
+const TYPE_LABEL = { code:'Identifier/Code', regulatory:'Regulatory/Standard', person:'Personnel', date:'Date', email:'Email', money:'Monetary', document:'Document' };
+const AGENT_CLASS = { knowledge:'agent-knowledge', maintenance:'agent-maintenance', compliance:'agent-compliance', rca:'agent-rca', lessons:'agent-lessons' };
+const DEMO_QUERIES = [
+  'What maintenance was performed on PMP-2041 and why?',
+  'Perform root cause analysis for the PMP-2041 vibration failure',
+  'What compliance gaps exist for ISO 45001 and OISD standards?',
+  'What systemic patterns appear in near-miss and incident reports?',
+  'What is the startup procedure for Unit 2 feed pumps per SOP-UNIT2-012?',
+];
+const TYPE_CLASS = { code:'tag-code', regulatory:'tag-regulatory', person:'tag-person', date:'tag-date', email:'tag-email', money:'tag-money', document:'tag-document' };
+const ENTITY_SRC =
+  '(?<regulatory>\\b(?:ISO|OSHA|ASME|ASTM|IEC|EN|BS|API|NFPA|OISD|PESO|ANSI|DIN|IS|GDPR|HIPAA)[- ]?\\d[\\d.\\-]*\\b)' +
+  '|(?<code>\\b[A-Z]{1,6}-\\d{2,6}[A-Z]?\\b)' +
+  '|(?<email>\\b[\\w.+-]+@[\\w-]+\\.[\\w.-]+\\b)' +
+  '|(?<money>[$₹€£]\\s?\\d[\\d,]*(?:\\.\\d+)?)' +
+  '|(?<date>\\b\\d{1,2}[\\/\\-][A-Za-z]{3,9}[\\/\\-]\\d{2,4}\\b|\\b\\d{1,2}[\\/\\-]\\d{1,2}[\\/\\-]\\d{2,4}\\b|\\b[A-Za-z]{3,9}\\s\\d{1,2},?\\s\\d{4}\\b)' +
+  '|(?<person>(?:Inspector|Technician|Approved by|Reported by|Prepared by|Supervisor|Signed by|Reviewed by|Author|Manager|Engineer)\\s*[:\\-]?\\s*[A-Z][a-zA-Z.\\-]+(?:\\s[A-Z][a-zA-Z.\\-]+){0,2}|\\b[A-Z]\\.\\s[A-Z][a-z]+\\b)';
+
+let DOCS = [];
+let graphRendered = false;
+
+function escapeHtml(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function highlightText(text){
+  return escapeHtml(text).replace(new RegExp(ENTITY_SRC,'g'), (match, ...args) => {
+    const groups = args[args.length-1];
+    const type = Object.keys(groups).find(k => groups[k]);
+    return `<span class="tag ${TYPE_CLASS[type]}">${match}</span>`;
+  });
+}
+
+async function refreshAll(){
+  const res = await fetch(API + '/api/documents').then(r=>r.json());
+  DOCS = res.documents;
+  renderStats(res.stats);
+  renderLegend();
+  renderDocGrid();
+  renderCopilotShell();
+  graphRendered = false;
+  const active = document.querySelector('.view.active')?.id?.replace('view-','');
+  if (active === 'graph') renderGraph();
+  if (active === 'dashboard') renderDashboard();
+  if (active === 'compliance') renderCompliance();
+}
+
+function renderStats(stats){
+  document.getElementById('stats').innerHTML = [
+    ['Documents', stats.documents], ['Entities', stats.entities],
+    ['Graph edges', stats.edges], ['Queries answered', stats.queries || 0]
+  ].map(([label,val]) => `<div class="stat-pill"><b>${val}</b><span>${label}</span></div>`).join('');
+}
+
+document.getElementById('seedDemo').addEventListener('click', async () => {
+  const btn = document.getElementById('seedDemo');
+  btn.disabled = true; btn.textContent = 'Loading demo…';
+  try {
+    await fetch(API + '/api/seed-demo', { method:'POST' });
+    await refreshAll();
+    btn.textContent = 'Demo loaded ✓';
+    setTimeout(() => { btn.textContent = 'Load Demo Data (5 docs)'; btn.disabled = false; }, 2000);
+  } catch(e) {
+    btn.textContent = 'Failed — is server running?';
+    btn.disabled = false;
+  }
+});
+function renderLegend(){
+  document.getElementById('legend').innerHTML = Object.keys(TYPE_LABEL).filter(t=>t!=='document').map(t =>
+    `<span><span class="tag ${TYPE_CLASS[t]}">${TYPE_LABEL[t]}</span></span>`).join('');
+}
+
+/* ---- Ingestion ---- */
+const dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('fileInput'), queue = document.getElementById('queue');
+dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.classList.remove('drag'); handleFiles(e.dataTransfer.files); });
+fileInput.addEventListener('change', () => { handleFiles(fileInput.files); fileInput.value=''; });
+
+async function handleFiles(fileList){
+  const files = Array.from(fileList);
+  if (!files.length) return;
+  const rowIds = files.map(f => { const id='q'+Math.random().toString(36).slice(2,9);
+    queue.insertAdjacentHTML('beforeend', `<div class="qrow" id="${id}"><span class="name">${escapeHtml(f.name)}</span><span class="qstatus working">uploading…</span></div>`);
+    return id; });
+
+  const form = new FormData();
+  files.forEach(f => form.append('files', f));
+
+  try {
+    const res = await fetch(API + '/api/ingest', { method:'POST', body: form }).then(r=>r.json());
+    res.results.forEach((r, i) => {
+      const row = document.getElementById(rowIds[i]);
+      const badge = row.querySelector('.qstatus');
+      if (r.status === 'ingested'){ badge.className='qstatus done'; badge.textContent='ingested ✓'; }
+      else { badge.className='qstatus error'; badge.textContent='failed: '+r.message; }
+    });
+    renderStats(res.stats);
+    DOCS = res.documents;
+    renderDocGrid(); renderCopilotShell();
+    graphRendered = false;
+  } catch(err){
+    rowIds.forEach(id => { const badge=document.getElementById(id).querySelector('.qstatus'); badge.className='qstatus error'; badge.textContent='upload failed'; });
+  }
+}
+
+document.getElementById('clearAll').addEventListener('click', async () => {
+  if (!confirm('Remove all ingested documents?')) return;
+  await fetch(API + '/api/documents', { method:'DELETE' });
+  refreshAll();
+});
+
+/* ---- Nav ---- */
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+    if (btn.dataset.view === 'graph') renderGraph();
+    if (btn.dataset.view === 'dashboard') renderDashboard();
+    if (btn.dataset.view === 'compliance') renderCompliance();
+  });
+});
+
+async function renderDashboard(){
+  const body = document.getElementById('dashboardBody');
+  const dash = await fetch(API + '/api/dashboard').then(r=>r.json());
+  const s = dash.stats;
+  body.innerHTML = `
+    <div class="dash-grid">
+      <div class="dash-card"><h3>Documents Ingested</h3><div class="big">${s.documents}</div></div>
+      <div class="dash-card"><h3>Knowledge Chunks</h3><div class="big">${s.chunks}</div></div>
+      <div class="dash-card"><h3>Entities Extracted</h3><div class="big">${s.entities}</div></div>
+      <div class="dash-card"><h3>Graph Nodes</h3><div class="big">${s.nodes}</div></div>
+      <div class="dash-card"><h3>Cross-References</h3><div class="big">${s.edges}</div></div>
+      <div class="dash-card"><h3>Queries Answered</h3><div class="big">${s.queries}</div></div>
+    </div>
+    <div class="dash-card" style="margin-bottom:18px;">
+      <h3>Compliance Overview</h3>
+      <div class="comp-score">${dash.compliance_overview?.overall_score ?? '—'}${dash.compliance_overview?.overall_score != null ? '%' : ''}</div>
+      <p style="color:var(--text-muted);font-size:13px;margin:8px 0 0;">${dash.compliance_overview?.total_gaps ?? 0} gap(s) detected across regulatory frameworks</p>
+    </div>
+    <div class="dash-card">
+      <h3>Active AI Agents</h3>
+      <div class="agent-list">${(dash.agents||[]).map(a =>
+        `<div class="agent-row"><span class="agent-dot"></span><span>${escapeHtml(a.label)}</span><span style="margin-left:auto;color:var(--green);font-family:'IBM Plex Mono',monospace;font-size:11px;">${a.status}</span></div>`
+      ).join('')}</div>
+    </div>`;
+}
+
+async function renderCompliance(){
+  const body = document.getElementById('complianceBody');
+  if (!DOCS.length){ body.innerHTML = `<div class="empty">Upload documents or load demo data to run compliance gap analysis across Factory Act, OISD, PESO, ISO 45001, ISO 9001, and Environmental norms.</div>`; return; }
+  const res = await fetch(API + '/api/compliance').then(r=>r.json());
+  const rpt = res.report;
+  if (!rpt){ body.innerHTML = `<div class="empty">Compliance analysis unavailable.</div>`; return; }
+  body.innerHTML = `
+    <div class="dash-card" style="margin-bottom:18px;">
+      <h3>Overall Audit Readiness</h3>
+      <div class="comp-score">${rpt.overall_score}%</div>
+      <p style="color:var(--text-muted);font-size:13px;">${escapeHtml(rpt.summary)}</p>
+    </div>
+    ${rpt.frameworks.map(fw => {
+      const cls = fw.compliance_score >= 80 ? 'score-good' : fw.compliance_score >= 50 ? 'score-warn' : 'score-bad';
+      return `<div class="fw-card">
+        <div class="fw-head"><h3>${escapeHtml(fw.name)}</h3><span class="score-pill ${cls}">${fw.compliance_score}% compliant · ${fw.gaps.length} gap(s)</span></div>
+        ${fw.gaps.length ? fw.gaps.map(g => `<div class="gap-item"><b>Gap:</b> ${escapeHtml(g.topic)}<br><span>${escapeHtml(g.recommendation)}</span></div>`).join('') : '<div style="color:var(--green);font-size:13px;">All required topics covered in corpus.</div>'}
+      </div>`;
+    }).join('')}`;
+}
+
+/* ---- Documents ---- */
+function renderDocGrid(){
+  const grid = document.getElementById('docGrid');
+  if (DOCS.length === 0){ grid.innerHTML = `<div class="empty">No documents ingested yet. Drop a file above to get started.</div>`; return; }
+  grid.innerHTML = DOCS.map(d => `
+    <div class="doc-card" data-id="${d.id}">
+      <button class="del" data-del="${d.id}" title="Remove">✕</button>
+      <div class="id">${d.ext}</div>
+      <h3>${escapeHtml(d.name)}</h3>
+      <div class="meta"><span>${new Date(d.ingested_at).toLocaleDateString()}</span><span>${d.word_count} words</span></div>
+    </div>`).join('');
+}
+document.getElementById('docGrid').addEventListener('click', async e => {
+  const del = e.target.closest('[data-del]');
+  if (del){ e.stopPropagation(); await fetch(API+'/api/documents/'+del.dataset.del, {method:'DELETE'}); refreshAll(); return; }
+  const card = e.target.closest('.doc-card');
+  if (card) openDoc(card.dataset.id);
+});
+async function openDoc(id){
+  const d = await fetch(API + '/api/documents/' + id).then(r=>r.json());
+  document.getElementById('docDetailSlot').innerHTML = `
+    <div class="doc-detail">
+      <button class="close-btn" id="closeDoc">Close</button>
+      <div class="id">${d.ext}</div>
+      <h2>${escapeHtml(d.name)}</h2>
+      <div class="meta">Ingested ${new Date(d.ingested_at).toLocaleString()} · ${d.text.split(/\s+/).length} words</div>
+      <div class="body">${highlightText(d.text)}</div>
+    </div>`;
+  document.getElementById('closeDoc').addEventListener('click', () => { document.getElementById('docDetailSlot').innerHTML=''; });
+  document.getElementById('docDetailSlot').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---- Knowledge Graph ---- */
+async function renderGraph(){
+  const body = document.getElementById('graphBody');
+  if (DOCS.length === 0){ graphRendered=false; body.innerHTML = `<div class="empty">The knowledge graph builds itself as you ingest documents — nothing to show yet.</div>`; return; }
+  if (graphRendered) return;
+  const { nodes, edges } = await fetch(API + '/api/graph').then(r=>r.json());
+  body.innerHTML = `<div class="graph-wrap"><svg id="graph"></svg><div class="kg-side" id="kgSide"></div></div>`;
+  graphRendered = true;
+
+  const idToLabel = new Map(nodes.map(n => [n.id, n.label]));
+  const links = edges.map(e => ({ source:e.source, target:e.target }));
+  const svg = d3.select('#graph');
+  const width = svg.node().clientWidth || 1100, height = 560;
+  svg.attr('viewBox', `0 0 ${width} ${height}`);
+  const colorFor = t => ({document:'#5B8DEF', code:'#F2A93B', regulatory:'#A385F7', person:'#4BAF7C', date:'#8492AC', email:'#E8B4E0', money:'#7FD8D0'}[t] || '#8492AC');
+  const shapeR = t => t === 'document' ? 9 : 6;
+
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d=>d.id).distance(80).strength(0.5))
+    .force('charge', d3.forceManyBody().strength(-220))
+    .force('center', d3.forceCenter(width/2, height/2))
+    .force('collision', d3.forceCollide().radius(28));
+
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([0.4,2.5]).on('zoom', ev => g.attr('transform', ev.transform)));
+  const link = g.selectAll('line').data(links).join('line').attr('stroke', '#243252').attr('stroke-width', 1.4);
+  const node = g.selectAll('circle').data(nodes).join('circle')
+    .attr('r', d => shapeR(d.type)).attr('fill', d => colorFor(d.type)).attr('stroke','#0B1220').attr('stroke-width',1.5).style('cursor','pointer')
+    .call(d3.drag()
+      .on('start', (ev,d) => { if(!ev.active) sim.alphaTarget(0.3).restart(); d.fx=d.x; d.fy=d.y; })
+      .on('drag', (ev,d) => { d.fx=ev.x; d.fy=ev.y; })
+      .on('end', (ev,d) => { if(!ev.active) sim.alphaTarget(0); d.fx=null; d.fy=null; }));
+  const label = g.selectAll('text').data(nodes).join('text').attr('class','node-label').attr('dx',10).attr('dy',4)
+    .text(d => (d.type === 'document' ? d.label : d.id).slice(0,24));
+  node.on('click', (ev,d) => showKgSide(d, edges, idToLabel));
+  node.append('title').text(d => d.type === 'document' ? d.label : `${d.id} (${TYPE_LABEL[d.type]})`);
+  sim.on('tick', () => {
+    link.attr('x1', d=>d.source.x).attr('y1', d=>d.source.y).attr('x2', d=>d.target.x).attr('y2', d=>d.target.y);
+    node.attr('cx', d=>d.x).attr('cy', d=>d.y);
+    label.attr('x', d=>d.x).attr('y', d=>d.y);
+  });
+  document.getElementById('kgSide').innerHTML =
+    `<span>● <b>Blue</b> = document</span><span>● <b style="color:#F2A93B">Amber</b> = code/ID</span>
+     <span>● <b style="color:#A385F7">Purple</b> = regulatory</span><span>● <b style="color:#4BAF7C">Green</b> = personnel</span>
+     <span>Drag nodes · scroll to zoom · click a node for detail</span>`;
+}
+function showKgSide(d, edges, idToLabel){
+  const related = edges.filter(e => e.source === d.id || e.target === d.id).map(e => e.source === d.id ? e.target : e.source);
+  const label = d.type === 'document' ? d.label : d.id;
+  document.getElementById('kgSide').innerHTML =
+    `<span><b>${escapeHtml(label)}</b> (${TYPE_LABEL[d.type]}) connects to:</span>` +
+    (related.length ? related.map(r => `<span class="tag tag-document">${escapeHtml(idToLabel.get(r) || r)}</span>`).join(' ') : '<span>no linked nodes</span>') +
+    ` <span style="margin-left:auto; cursor:pointer; text-decoration:underline;" onclick="graphRendered=false; renderGraph();">reset view</span>`;
+}
+
+/* ---- Copilot ---- */
+function renderCopilotShell(){
+  const body = document.getElementById('copilotBody');
+  if (DOCS.length === 0){
+    body.innerHTML = `<div class="empty">Click <b>Load Demo Data</b> above for a ready-made industrial demo (pump maintenance, inspections, SOPs, incidents, compliance audit) — or upload your own documents.</div>`;
+    return;
+  }
+  if (!document.getElementById('chatLog')){
+  body.innerHTML = `
+      ${DEMO_QUERIES.map(q => `<button class="sugg">${escapeHtml(q)}</button>`).join('')}
+    </div>
+    <div class="chat-panel">
+      <div class="chat-log" id="chatLog"><div class="msg bot"><span class="agent-badge agent-knowledge">5 AGENTS ACTIVE</span><br>Knowledge base ready: ${DOCS.length} document(s). Ask about maintenance, compliance, RCA, or lessons learned — the right agent routes automatically.</div></div>
+      <div class="chat-input"><input id="chatInput" type="text" placeholder="Ask about the ingested documents…" /><button id="sendBtn">Ask</button></div>
+    </div>`;
+  document.getElementById('suggestions').addEventListener('click', e => { if (e.target.classList.contains('sugg')) { document.getElementById('chatInput').value = e.target.textContent; sendMessage(); } });
+  document.getElementById('sendBtn').addEventListener('click', sendMessage);
+  document.getElementById('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+}
+function addUserMsg(text){ const log=document.getElementById('chatLog'); log.insertAdjacentHTML('beforeend', `<div class="msg user">${escapeHtml(text)}</div>`); log.scrollTop=log.scrollHeight; }
+
+async function sendMessage(){
+  const input = document.getElementById('chatInput');
+  const query = input.value.trim();
+  if (!query) return;
+  input.value=''; document.getElementById('sendBtn').disabled=true;
+  addUserMsg(query);
+  const log = document.getElementById('chatLog');
+  log.insertAdjacentHTML('beforeend', `<div class="thinking" id="thinkingIndicator"><span></span><span></span><span></span></div>`);
+  log.scrollTop = log.scrollHeight;
+
+  let resultHtml = '';
+  try {
+    const parsed = await fetch(API + '/api/ask', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query}) }).then(r=>r.json());
+    const agentCls = AGENT_CLASS[parsed.agent] || 'agent-knowledge';
+    const agentLabel = parsed.agent_label || parsed.agent || 'Copilot';
+    const citesHtml = (parsed.citations || []).map(c => `<span class="cite-chip" data-doc="${escapeHtml(c.doc_name||'')}" title="${escapeHtml(c.excerpt||'')}">${escapeHtml(c.doc_name||'source')}</span>`).join('');
+    resultHtml = `<div class="msg bot">
+      <span class="agent-badge ${agentCls}">${escapeHtml(agentLabel.toUpperCase())}</span>
+      <div class="answer">${escapeHtml(parsed.answer || '')}</div>
+      <div class="cites">${citesHtml}</div>
+      <div class="meta">
+        <span class="conf conf-${parsed.confidence||'low'}">${(parsed.confidence||'low').toUpperCase()} CONFIDENCE</span>
+        <span>${parsed.elapsed_ms||0} ms · ${parsed.passages_used||0} passages · ${parsed.docs_used||0} doc(s)</span>
+      </div></div>`;
+  } catch(err){
+    resultHtml = `<div class="msg bot">Something went wrong reaching the copilot backend. (${escapeHtml(String(err))})</div>`;
+  }
+  document.getElementById('thinkingIndicator').remove();
+  log.insertAdjacentHTML('beforeend', resultHtml);
+  log.querySelectorAll('.cite-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const doc = DOCS.find(d => d.name === chip.dataset.doc);
+      if (doc){ document.querySelector('nav button[data-view="docs"]').click(); openDoc(doc.id); }
+    });
+  });
+  log.scrollTop = log.scrollHeight;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+refreshAll();
+</script>
+</body>
+</html>

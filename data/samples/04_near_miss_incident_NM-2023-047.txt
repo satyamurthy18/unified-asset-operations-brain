@@ -1,0 +1,39 @@
+NEAR-MISS / INCIDENT REPORT
+Report ID: NM-2023-047
+Date: 08-Dec-2023
+Reported by: Operator J. Singh
+Equipment: PMP-2041, PMP-2040 (Unit 2 Feed Train)
+Classification: Near-Miss — Potential Equipment Failure
+
+EVENT DESCRIPTION:
+During cold startup after planned shutdown, operator ramped PMP-2041 to full speed within
+3 minutes (SOP-UNIT2-012 requires 15-minute thermal soak minimum). Audible knocking
+from coupling area. Vibration alarm activated at 6.8 mm/s. Operator executed emergency
+shutdown per SOP. No injury. No product release.
+
+IMMEDIATE ACTIONS:
+- Pump isolated and tagged out
+- Maintenance notified — Work Order WO-2024-0892 opened
+- Coupling alignment check scheduled
+
+ROOT CAUSE ANALYSIS (5-Why):
+1. Why vibration? — Coupling misalignment
+2. Why misalignment? — Thermal differential between motor and pump during rapid ramp
+3. Why rapid ramp? — Operator skipped thermal soak step
+4. Why skipped? — SOP revision 4.2 thermal soak requirement not in operator checklist card
+5. Why not on checklist? — Management of Change (MOC) process incomplete for Rev 4.2
+
+LESSONS LEARNED:
+- MOC process must update field checklists within 48 hours of SOP revision
+- Same startup deviation observed on PMP-2040 in Oct 2023 (not formally reported — systemic gap)
+- Pattern: 3 of 5 pump failures in Unit 2 linked to startup procedure non-compliance
+
+CORRECTIVE ACTIONS:
+- Update operator checklist cards (Due: 15-Dec-2023) — COMPLETED
+- Retrain all Unit 2 operators on SOP-UNIT2-012 Rev 4.2
+- Add vibration monitoring interlock to DCS (prevent ramp if soak timer incomplete)
+
+REGULATORY: ISO 45001 corrective action tracking, Factory Act incident reporting
+STATUS: Closed with follow-up audit scheduled Q1 2024
+
+Signed by: Supervisor K. Verma

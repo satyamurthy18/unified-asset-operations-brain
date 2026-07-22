@@ -1,0 +1,34 @@
+MAINTENANCE WORK ORDER
+Work Order ID: WO-2024-0892
+Equipment Tag: PMP-2041
+Asset: Centrifugal Process Pump — Unit 2 Feed Line
+Date Opened: 15-Jan-2024
+Prepared by: Technician R. Sharma
+Approved by: Supervisor K. Verma
+
+PROBLEM DESCRIPTION:
+Vibration levels on PMP-2041 exceeded alarm threshold (7.2 mm/s vs limit 4.5 mm/s per ISO 10816).
+Bearing temperature trending upward over 72 hours. Flow rate dropped 12% from baseline.
+
+WORK PERFORMED:
+- Inspected coupling alignment — found 0.8mm offset (spec: <0.05mm)
+- Replaced inboard bearing (SKF 6312-2RS)
+- Balanced impeller — residual unbalance 0.3 g-mm (within tolerance)
+- Verified seal flush system operation
+
+PARTS USED:
+- Bearing SKF 6312-2RS (Qty: 1) — ₹14,200
+- Mechanical seal kit MSK-PMP2041 (Qty: 1) — ₹28,500
+
+ROOT CAUSE (Preliminary):
+Coupling misalignment from thermal expansion during startup sequence change in Dec 2023.
+Related incident: Near-miss NM-2023-047 (see incident report).
+
+RECOMMENDATIONS:
+- Add PMP-2041 to predictive maintenance schedule — vibration monitoring weekly
+- Review startup procedure SOP-UNIT2-012 for thermal soak time
+- Cross-check alignment on PMP-2040 and PMP-2042 (same train)
+
+REGULATORY REFERENCES: ISO 10816, OISD-STD-118, API 610
+STATUS: Closed — 22-Jan-2024
+Signed by: Engineer A. Patel

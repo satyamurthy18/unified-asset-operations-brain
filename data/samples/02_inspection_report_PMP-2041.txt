@@ -1,0 +1,30 @@
+EQUIPMENT INSPECTION REPORT
+Inspection ID: INS-2024-0156
+Equipment Tag: PMP-2041
+Inspection Type: Quarterly Mechanical Integrity
+Date: 10-Mar-2024
+Inspector: Inspector M. Reddy
+Standard: API 610 / OISD-STD-118
+
+FINDINGS:
+1. Casing — No cracks, corrosion within acceptable limits (<0.5mm pitting)
+2. Impeller — Minor cavitation marks on leading edges (monitor)
+3. Bearings — Replaced Jan 2024; vibration now 1.8 mm/s (NORMAL per ISO 10816)
+4. Mechanical Seal — Flush flow 2.1 GPM (spec: 2.0-2.5 GPM) — PASS
+5. Coupling — Alignment verified 0.02mm — PASS
+6. Baseplate grouting — Hairline crack observed on east side; recommend repair Q2 2024
+
+OVERALL CONDITION: Satisfactory — Fit for continued service
+NEXT INSPECTION DUE: 10-Jun-2024
+
+COMPLIANCE NOTES:
+- Hydro test certificate valid until Aug 2025 (PESO ref: PESO/HT/2023/4412)
+- Pressure vessel registration current per Factory Act requirements
+- Non-conformance: Baseplate grouting crack logged as NCR-2024-0034
+
+CROSS-REFERENCES:
+- Work Order WO-2024-0892 (bearing replacement)
+- SOP-UNIT2-012 (startup procedure)
+- OEM Manual: Goulds 3196 MTX Series
+
+Approved by: Manager S. Iyer

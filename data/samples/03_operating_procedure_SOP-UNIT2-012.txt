@@ -1,0 +1,40 @@
+STANDARD OPERATING PROCEDURE
+SOP ID: SOP-UNIT2-012
+Title: Unit 2 Feed Pump Startup Procedure
+Revision: 4.2 | Effective Date: 01-Dec-2023
+Author: Engineer A. Patel
+Reviewed by: Supervisor K. Verma
+
+SCOPE:
+Applies to PMP-2040, PMP-2041, PMP-2042 centrifugal feed pumps on Unit 2.
+
+PRE-START CHECKS:
+1. Verify suction valve fully open, discharge valve 25% open
+2. Confirm seal flush system flowing (min 2.0 GPM)
+3. Check bearing oil level — mid sight glass
+4. Verify coupling guard in place
+5. Confirm motor insulation resistance > 100 MΩ
+
+STARTUP SEQUENCE:
+1. THERMAL SOAK: Run at minimum flow for minimum 15 minutes before ramping
+   (Critical — prevents thermal shock and coupling misalignment)
+2. Ramp speed to operating point over 5 minutes
+3. Monitor vibration — alarm at 4.5 mm/s per ISO 10816
+4. Log parameters in DCS every 15 minutes for first hour
+
+EMERGENCY SHUTDOWN:
+- Vibration > 7.0 mm/s for >30 seconds
+- Bearing temperature > 85°C
+- Seal flush loss > 60 seconds
+
+SAFETY REQUIREMENTS (OISD / Factory Act):
+- Lockout-tagout (LOTO) mandatory for maintenance
+- PPE: Safety glasses, gloves, hearing protection in pump alley
+- Permit to Work required for any mechanical work
+
+RELATED DOCUMENTS:
+- WO-2024-0892 (alignment issue from insufficient thermal soak)
+- OEM Manual Goulds 3196 MTX
+- Emergency Response Plan ERP-UNIT2-001
+
+Approved by: Manager S. Iyer
