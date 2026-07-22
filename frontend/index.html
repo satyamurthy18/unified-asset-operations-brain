@@ -145,7 +145,7 @@
 <header>
   <div class="header-row">
     <div>
-      <p class="eyebrow">AI Industrial Knowledge Intelligence — Hackathon Prototype</p>
+      <p class="eyebrow">Enterprise AI Platform</p>
       <h1>Unified Asset &amp; Operations Brain</h1>
     </div>
     <button class="demo-btn" id="seedDemo">Load Demo Data (5 docs)</button>
@@ -440,7 +440,7 @@ function showKgSide(d, edges, idToLabel){
 }
 
 /* ---- Copilot ---- */
-function renderCopilotShell(){
+/*function renderCopilotShell(){
   const body = document.getElementById('copilotBody');
   if (DOCS.length === 0){
     body.innerHTML = `<div class="empty">Click <b>Load Demo Data</b> above for a ready-made industrial demo (pump maintenance, inspections, SOPs, incidents, compliance audit) — or upload your own documents.</div>`;
@@ -457,6 +457,64 @@ function renderCopilotShell(){
   document.getElementById('suggestions').addEventListener('click', e => { if (e.target.classList.contains('sugg')) { document.getElementById('chatInput').value = e.target.textContent; sendMessage(); } });
   document.getElementById('sendBtn').addEventListener('click', sendMessage);
   document.getElementById('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+}*/
+
+/* ---- Copilot ---- */
+function renderCopilotShell() {
+    const body = document.getElementById("copilotBody");
+
+    if (DOCS.length === 0) {
+        body.innerHTML = `
+            <div class="empty">
+                Click <b>Load Demo Data</b> above for a ready-made industrial demo
+                (pump maintenance, inspections, SOPs, incidents, compliance audit)
+                — or upload your own documents.
+            </div>`;
+        return;
+    }
+
+    if (document.getElementById("chatLog")) return;
+
+    body.innerHTML = `
+        <div class="suggestions" id="suggestions">
+            ${DEMO_QUERIES.map(q =>
+                `<button class="sugg">${escapeHtml(q)}</button>`
+            ).join("")}
+        </div>
+
+        <div class="chat-panel">
+            <div class="chat-log" id="chatLog">
+                <div class="msg bot">
+                    <span class="agent-badge agent-knowledge">5 AGENTS ACTIVE</span><br>
+                    Knowledge base ready: ${DOCS.length} document(s). Ask about maintenance,
+                    compliance, RCA, or lessons learned — the right agent routes automatically.
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Ask about the ingested documents..." />
+                <button id="sendBtn">Ask</button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("suggestions").addEventListener("click", e => {
+        if (e.target.classList.contains("sugg")) {
+            document.getElementById("chatInput").value = e.target.textContent;
+            sendMessage();
+        }
+    });
+
+    document.getElementById("sendBtn").addEventListener("click", sendMessage);
+
+    document.getElementById("chatInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+            sendMessage();
+        }
+    });
 }
 function addUserMsg(text){ const log=document.getElementById('chatLog'); log.insertAdjacentHTML('beforeend', `<div class="msg user">${escapeHtml(text)}</div>`); log.scrollTop=log.scrollHeight; }
 

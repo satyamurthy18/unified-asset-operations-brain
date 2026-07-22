@@ -1,0 +1,1171 @@
+{
+  "documents": {
+    "04237b58-188c-419d-b81e-58c08f398a25": {
+      "id": "04237b58-188c-419d-b81e-58c08f398a25",
+      "name": "01_maintenance_work_order_PMP-2041.txt",
+      "ext": "TXT",
+      "text": "MAINTENANCE WORK ORDER\nWork Order ID: WO-2024-0892\nEquipment Tag: PMP-2041\nAsset: Centrifugal Process Pump \u2014 Unit 2 Feed Line\nDate Opened: 15-Jan-2024\nPrepared by: Technician R. Sharma\nApproved by: Supervisor K. Verma\n\nPROBLEM DESCRIPTION:\nVibration levels on PMP-2041 exceeded alarm threshold (7.2 mm/s vs limit 4.5 mm/s per ISO 10816).\nBearing temperature trending upward over 72 hours. Flow rate dropped 12% from baseline.\n\nWORK PERFORMED:\n- Inspected coupling alignment \u2014 found 0.8mm offset (spec: <0.05mm)\n- Replaced inboard bearing (SKF 6312-2RS)\n- Balanced impeller \u2014 residual unbalance 0.3 g-mm (within tolerance)\n- Verified seal flush system operation\n\nPARTS USED:\n- Bearing SKF 6312-2RS (Qty: 1) \u2014 \u20b914,200\n- Mechanical seal kit MSK-PMP2041 (Qty: 1) \u2014 \u20b928,500\n\nROOT CAUSE (Preliminary):\nCoupling misalignment from thermal expansion during startup sequence change in Dec 2023.\nRelated incident: Near-miss NM-2023-047 (see incident report).\n\nRECOMMENDATIONS:\n- Add PMP-2041 to predictive maintenance schedule \u2014 vibration monitoring weekly\n- Review startup procedure SOP-UNIT2-012 for thermal soak time\n- Cross-check alignment on PMP-2040 and PMP-2042 (same train)\n\nREGULATORY REFERENCES: ISO 10816, OISD-STD-118, API 610\nSTATUS: Closed \u2014 22-Jan-2024\nSigned by: Engineer A. Patel\n",
+      "word_count": 184,
+      "entities": [
+        {
+          "text": "ISO 10816",
+          "label": "regulatory",
+          "start": 326,
+          "end": 335
+        },
+        {
+          "text": "API 610",
+          "label": "regulatory",
+          "start": 1220,
+          "end": 1227
+        },
+        {
+          "text": "WO-2024",
+          "label": "code",
+          "start": 38,
+          "end": 45
+        },
+        {
+          "text": "PMP-2041",
+          "label": "code",
+          "start": 66,
+          "end": 74
+        },
+        {
+          "text": "NM-2023",
+          "label": "code",
+          "start": 913,
+          "end": 920
+        },
+        {
+          "text": "PMP-2040",
+          "label": "code",
+          "start": 1136,
+          "end": 1144
+        },
+        {
+          "text": "PMP-2042",
+          "label": "code",
+          "start": 1149,
+          "end": 1157
+        },
+        {
+          "text": "STD-118",
+          "label": "code",
+          "start": 1211,
+          "end": 1218
+        },
+        {
+          "text": "\u20b914,200",
+          "label": "money",
+          "start": 708,
+          "end": 715
+        },
+        {
+          "text": "\u20b928,500",
+          "label": "money",
+          "start": 761,
+          "end": 768
+        },
+        {
+          "text": "15-Jan-2024",
+          "label": "date",
+          "start": 139,
+          "end": 150
+        },
+        {
+          "text": "22-Jan-2024",
+          "label": "date",
+          "start": 1245,
+          "end": 1256
+        },
+        {
+          "text": "Prepared by: Technician R. Sharma",
+          "label": "person",
+          "start": 151,
+          "end": 184
+        },
+        {
+          "text": "Approved by: Supervisor K. Verma",
+          "label": "person",
+          "start": 185,
+          "end": 217
+        },
+        {
+          "text": "Signed by: Engineer A. Patel",
+          "label": "person",
+          "start": 1257,
+          "end": 1285
+        }
+      ],
+      "ingested_at": "2026-07-22T17:05:50.435339+00:00",
+      "source_path": null
+    },
+    "afd46061-02ef-4a09-a35b-360ee1885a48": {
+      "id": "afd46061-02ef-4a09-a35b-360ee1885a48",
+      "name": "02_inspection_report_PMP-2041.txt",
+      "ext": "TXT",
+      "text": "EQUIPMENT INSPECTION REPORT\nInspection ID: INS-2024-0156\nEquipment Tag: PMP-2041\nInspection Type: Quarterly Mechanical Integrity\nDate: 10-Mar-2024\nInspector: Inspector M. Reddy\nStandard: API 610 / OISD-STD-118\n\nFINDINGS:\n1. Casing \u2014 No cracks, corrosion within acceptable limits (<0.5mm pitting)\n2. Impeller \u2014 Minor cavitation marks on leading edges (monitor)\n3. Bearings \u2014 Replaced Jan 2024; vibration now 1.8 mm/s (NORMAL per ISO 10816)\n4. Mechanical Seal \u2014 Flush flow 2.1 GPM (spec: 2.0-2.5 GPM) \u2014 PASS\n5. Coupling \u2014 Alignment verified 0.02mm \u2014 PASS\n6. Baseplate grouting \u2014 Hairline crack observed on east side; recommend repair Q2 2024\n\nOVERALL CONDITION: Satisfactory \u2014 Fit for continued service\nNEXT INSPECTION DUE: 10-Jun-2024\n\nCOMPLIANCE NOTES:\n- Hydro test certificate valid until Aug 2025 (PESO ref: PESO/HT/2023/4412)\n- Pressure vessel registration current per Factory Act requirements\n- Non-conformance: Baseplate grouting crack logged as NCR-2024-0034\n\nCROSS-REFERENCES:\n- Work Order WO-2024-0892 (bearing replacement)\n- SOP-UNIT2-012 (startup procedure)\n- OEM Manual: Goulds 3196 MTX Series\n\nApproved by: Manager S. Iyer\n",
+      "word_count": 161,
+      "entities": [
+        {
+          "text": "API 610",
+          "label": "regulatory",
+          "start": 187,
+          "end": 194
+        },
+        {
+          "text": "ISO 10816",
+          "label": "regulatory",
+          "start": 428,
+          "end": 437
+        },
+        {
+          "text": "INS-2024",
+          "label": "code",
+          "start": 43,
+          "end": 51
+        },
+        {
+          "text": "PMP-2041",
+          "label": "code",
+          "start": 72,
+          "end": 80
+        },
+        {
+          "text": "STD-118",
+          "label": "code",
+          "start": 202,
+          "end": 209
+        },
+        {
+          "text": "NCR-2024",
+          "label": "code",
+          "start": 951,
+          "end": 959
+        },
+        {
+          "text": "WO-2024",
+          "label": "code",
+          "start": 997,
+          "end": 1004
+        },
+        {
+          "text": "10-Mar-2024",
+          "label": "date",
+          "start": 135,
+          "end": 146
+        },
+        {
+          "text": "10-Jun-2024",
+          "label": "date",
+          "start": 722,
+          "end": 733
+        },
+        {
+          "text": "Inspector: Inspector M. Reddy",
+          "label": "person",
+          "start": 147,
+          "end": 176
+        },
+        {
+          "text": "Approved by: Manager S. Iyer",
+          "label": "person",
+          "start": 1106,
+          "end": 1134
+        }
+      ],
+      "ingested_at": "2026-07-22T17:05:50.527917+00:00",
+      "source_path": null
+    },
+    "6e892066-7950-4924-b220-edbecfb0bb69": {
+      "id": "6e892066-7950-4924-b220-edbecfb0bb69",
+      "name": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "ext": "TXT",
+      "text": "STANDARD OPERATING PROCEDURE\nSOP ID: SOP-UNIT2-012\nTitle: Unit 2 Feed Pump Startup Procedure\nRevision: 4.2 | Effective Date: 01-Dec-2023\nAuthor: Engineer A. Patel\nReviewed by: Supervisor K. Verma\n\nSCOPE:\nApplies to PMP-2040, PMP-2041, PMP-2042 centrifugal feed pumps on Unit 2.\n\nPRE-START CHECKS:\n1. Verify suction valve fully open, discharge valve 25% open\n2. Confirm seal flush system flowing (min 2.0 GPM)\n3. Check bearing oil level \u2014 mid sight glass\n4. Verify coupling guard in place\n5. Confirm motor insulation resistance > 100 M\u03a9\n\nSTARTUP SEQUENCE:\n1. THERMAL SOAK: Run at minimum flow for minimum 15 minutes before ramping\n   (Critical \u2014 prevents thermal shock and coupling misalignment)\n2. Ramp speed to operating point over 5 minutes\n3. Monitor vibration \u2014 alarm at 4.5 mm/s per ISO 10816\n4. Log parameters in DCS every 15 minutes for first hour\n\nEMERGENCY SHUTDOWN:\n- Vibration > 7.0 mm/s for >30 seconds\n- Bearing temperature > 85\u00b0C\n- Seal flush loss > 60 seconds\n\nSAFETY REQUIREMENTS (OISD / Factory Act):\n- Lockout-tagout (LOTO) mandatory for maintenance\n- PPE: Safety glasses, gloves, hearing protection in pump alley\n- Permit to Work required for any mechanical work\n\nRELATED DOCUMENTS:\n- WO-2024-0892 (alignment issue from insufficient thermal soak)\n- OEM Manual Goulds 3196 MTX\n- Emergency Response Plan ERP-UNIT2-001\n\nApproved by: Manager S. Iyer\n",
+      "word_count": 217,
+      "entities": [
+        {
+          "text": "ISO 10816",
+          "label": "regulatory",
+          "start": 788,
+          "end": 797
+        },
+        {
+          "text": "PMP-2040",
+          "label": "code",
+          "start": 215,
+          "end": 223
+        },
+        {
+          "text": "PMP-2041",
+          "label": "code",
+          "start": 225,
+          "end": 233
+        },
+        {
+          "text": "PMP-2042",
+          "label": "code",
+          "start": 235,
+          "end": 243
+        },
+        {
+          "text": "WO-2024",
+          "label": "code",
+          "start": 1204,
+          "end": 1211
+        },
+        {
+          "text": "01-Dec-2023",
+          "label": "date",
+          "start": 125,
+          "end": 136
+        },
+        {
+          "text": "Author: Engineer A. Patel",
+          "label": "person",
+          "start": 137,
+          "end": 162
+        },
+        {
+          "text": "Reviewed by: Supervisor K. Verma",
+          "label": "person",
+          "start": 163,
+          "end": 195
+        },
+        {
+          "text": "Approved by: Manager S. Iyer",
+          "label": "person",
+          "start": 1336,
+          "end": 1364
+        }
+      ],
+      "ingested_at": "2026-07-22T17:05:50.615979+00:00",
+      "source_path": null
+    },
+    "abfb31bd-eca6-434d-ba4e-e575934db51c": {
+      "id": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+      "name": "04_near_miss_incident_NM-2023-047.txt",
+      "ext": "TXT",
+      "text": "NEAR-MISS / INCIDENT REPORT\nReport ID: NM-2023-047\nDate: 08-Dec-2023\nReported by: Operator J. Singh\nEquipment: PMP-2041, PMP-2040 (Unit 2 Feed Train)\nClassification: Near-Miss \u2014 Potential Equipment Failure\n\nEVENT DESCRIPTION:\nDuring cold startup after planned shutdown, operator ramped PMP-2041 to full speed within\n3 minutes (SOP-UNIT2-012 requires 15-minute thermal soak minimum). Audible knocking\nfrom coupling area. Vibration alarm activated at 6.8 mm/s. Operator executed emergency\nshutdown per SOP. No injury. No product release.\n\nIMMEDIATE ACTIONS:\n- Pump isolated and tagged out\n- Maintenance notified \u2014 Work Order WO-2024-0892 opened\n- Coupling alignment check scheduled\n\nROOT CAUSE ANALYSIS (5-Why):\n1. Why vibration? \u2014 Coupling misalignment\n2. Why misalignment? \u2014 Thermal differential between motor and pump during rapid ramp\n3. Why rapid ramp? \u2014 Operator skipped thermal soak step\n4. Why skipped? \u2014 SOP revision 4.2 thermal soak requirement not in operator checklist card\n5. Why not on checklist? \u2014 Management of Change (MOC) process incomplete for Rev 4.2\n\nLESSONS LEARNED:\n- MOC process must update field checklists within 48 hours of SOP revision\n- Same startup deviation observed on PMP-2040 in Oct 2023 (not formally reported \u2014 systemic gap)\n- Pattern: 3 of 5 pump failures in Unit 2 linked to startup procedure non-compliance\n\nCORRECTIVE ACTIONS:\n- Update operator checklist cards (Due: 15-Dec-2023) \u2014 COMPLETED\n- Retrain all Unit 2 operators on SOP-UNIT2-012 Rev 4.2\n- Add vibration monitoring interlock to DCS (prevent ramp if soak timer incomplete)\n\nREGULATORY: ISO 45001 corrective action tracking, Factory Act incident reporting\nSTATUS: Closed with follow-up audit scheduled Q1 2024\n\nSigned by: Supervisor K. Verma\n",
+      "word_count": 259,
+      "entities": [
+        {
+          "text": "ISO 45001",
+          "label": "regulatory",
+          "start": 1583,
+          "end": 1592
+        },
+        {
+          "text": "NM-2023",
+          "label": "code",
+          "start": 39,
+          "end": 46
+        },
+        {
+          "text": "PMP-2041",
+          "label": "code",
+          "start": 111,
+          "end": 119
+        },
+        {
+          "text": "PMP-2040",
+          "label": "code",
+          "start": 121,
+          "end": 129
+        },
+        {
+          "text": "WO-2024",
+          "label": "code",
+          "start": 623,
+          "end": 630
+        },
+        {
+          "text": "08-Dec-2023",
+          "label": "date",
+          "start": 57,
+          "end": 68
+        },
+        {
+          "text": "15-Dec-2023",
+          "label": "date",
+          "start": 1405,
+          "end": 1416
+        },
+        {
+          "text": "Reported by: Operator J. Singh",
+          "label": "person",
+          "start": 69,
+          "end": 99
+        },
+        {
+          "text": "Signed by: Supervisor K. Verma",
+          "label": "person",
+          "start": 1707,
+          "end": 1737
+        }
+      ],
+      "ingested_at": "2026-07-22T17:05:50.707456+00:00",
+      "source_path": null
+    },
+    "2375ce4c-f463-4094-af84-e4e6b6bae295": {
+      "id": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+      "name": "05_compliance_audit_Q1_2024.txt",
+      "ext": "TXT",
+      "text": "REGULATORY COMPLIANCE CHECKLIST \u2014 Q1 2024\nDocument ID: COMP-AUDIT-2024-Q1\nPrepared by: Quality Manager P. Nair\nFrameworks: ISO 9001, ISO 45001, OISD, PESO, Factory Act, CPCB Environmental\n\nCOMPLIANCE STATUS SUMMARY:\n\nISO 9001 \u2014 Quality Management System\n\u2713 Document control procedure in place (QMS-DOC-001)\n\u2713 Internal audit completed Jan 2024 \u2014 2 minor findings\n\u2717 Management review minutes for Q4 2023 \u2014 MISSING (Gap: MRC-2024-001)\n\u2713 Non-conformance handling \u2014 NCR-2024-0034 logged for PMP-2041 grouting\n\nISO 45001 \u2014 Occupational Health & Safety\n\u2713 Hazard identification register updated\n\u2713 Risk assessment for Unit 2 pump alley \u2014 current\n\u2717 Corrective action tracking for NM-2023-047 \u2014 overdue by 14 days (Gap: CAP-2024-002)\n\u2713 Emergency response plan ERP-UNIT2-001 \u2014 reviewed and current\n\nOISD Standards\n\u2713 Fire and gas detection systems \u2014 calibrated Jan 2024\n\u2713 Permit to Work system \u2014 active\n\u2713 Hazardous area classification drawings \u2014 current\n\u2717 Emergency shutdown procedure drill \u2014 last conducted 8 months ago (Gap: OISD-DRILL-001)\n\nPESO \u2014 Pressure Equipment\n\u2713 PMP-2041 hydro test certificate PESO/HT/2023/4412 \u2014 valid\n\u2713 Pressure vessel inspection schedule \u2014 current\n\u2717 Leak test records for Unit 2 header \u2014 incomplete for 2023 (Gap: PESO-LT-003)\n\nFactory Act, 1948\n\u2713 Workplace safety procedures documented\n\u2713 First aid stations stocked and inspected monthly\n\u2713 Incident reporting process \u2014 NM-2023-047 logged within 24 hours\n\u2717 Working hours register for contract workers \u2014 incomplete (Gap: FA-WH-004)\n\nEnvironmental (CPCB/SPCB)\n\u2713 Effluent treatment procedure \u2014 operating within limits\n\u2717 Emission monitoring records \u2014 missing December 2023 data (Gap: ENV-EM-005)\n\u2713 Waste disposal log \u2014 current\n\nAUDIT READINESS SCORE: 72% \u2014 7 gaps identified requiring corrective action before external audit.\n\nApproved by: Manager S. Iyer | Date: 05-Mar-2024\n",
+      "word_count": 274,
+      "entities": [
+        {
+          "text": "ISO 9001",
+          "label": "regulatory",
+          "start": 123,
+          "end": 131
+        },
+        {
+          "text": "ISO 45001",
+          "label": "regulatory",
+          "start": 133,
+          "end": 142
+        },
+        {
+          "text": "AUDIT-2024",
+          "label": "code",
+          "start": 60,
+          "end": 70
+        },
+        {
+          "text": "DOC-001",
+          "label": "code",
+          "start": 297,
+          "end": 304
+        },
+        {
+          "text": "MRC-2024",
+          "label": "code",
+          "start": 417,
+          "end": 425
+        },
+        {
+          "text": "NCR-2024",
+          "label": "code",
+          "start": 460,
+          "end": 468
+        },
+        {
+          "text": "PMP-2041",
+          "label": "code",
+          "start": 485,
+          "end": 493
+        },
+        {
+          "text": "NM-2023",
+          "label": "code",
+          "start": 669,
+          "end": 676
+        },
+        {
+          "text": "CAP-2024",
+          "label": "code",
+          "start": 708,
+          "end": 716
+        },
+        {
+          "text": "DRILL-001",
+          "label": "code",
+          "start": 1018,
+          "end": 1027
+        },
+        {
+          "text": "LT-003",
+          "label": "code",
+          "start": 1235,
+          "end": 1241
+        },
+        {
+          "text": "WH-004",
+          "label": "code",
+          "start": 1488,
+          "end": 1494
+        },
+        {
+          "text": "EM-005",
+          "label": "code",
+          "start": 1649,
+          "end": 1655
+        },
+        {
+          "text": "05-Mar-2024",
+          "label": "date",
+          "start": 1825,
+          "end": 1836
+        },
+        {
+          "text": "Prepared by: Quality Manager P.",
+          "label": "person",
+          "start": 74,
+          "end": 105
+        },
+        {
+          "text": "Approved by: Manager S. Iyer",
+          "label": "person",
+          "start": 1788,
+          "end": 1816
+        }
+      ],
+      "ingested_at": "2026-07-22T17:05:50.858142+00:00",
+      "source_path": null
+    }
+  },
+  "chunks": [
+    {
+      "id": "d3b7d3d3-dfbc-4b7c-81a5-4b10505f65a2",
+      "document_id": "04237b58-188c-419d-b81e-58c08f398a25",
+      "document_name": "01_maintenance_work_order_PMP-2041.txt",
+      "text": "MAINTENANCE WORK ORDER Work Order ID: WO-2024-0892 Equipment Tag: PMP-2041 Asset: Centrifugal Process Pump \u2014 Unit 2 Feed Line Date Opened: 15-Jan-2024 Prepared by: Technician R. Sharma Approved by: Supervisor K. Verma PROBLEM DESCRIPTION: Vibration levels on PMP-2041 exceeded alarm threshold (7.2 mm/s vs limit 4.5 mm/s per ISO 10816). Bearing temperature trending upward over 72 hours.",
+      "source": "01_maintenance_work_order_PMP-2041.txt",
+      "excerpt": "MAINTENANCE WORK ORDER Work Order ID: WO-2024-0892 Equipment Tag: PMP-2041 Asset: Centrifugal Process Pump \u2014 Unit 2 Feed Line Date Opened: 15-Jan-2024 Prepared by: Technician R. Sharma Approved by: Su"
+    },
+    {
+      "id": "909801d6-c1af-4575-8484-9abcdb19f156",
+      "document_id": "04237b58-188c-419d-b81e-58c08f398a25",
+      "document_name": "01_maintenance_work_order_PMP-2041.txt",
+      "text": "Flow rate dropped 12% from baseline. WORK PERFORMED: - Inspected coupling alignment \u2014 found 0.8mm offset (spec: <0.05mm) - Replaced inboard bearing (SKF 6312-2RS) - Balanced impeller \u2014 residual unbalance 0.3 g-mm (within tolerance) - Verified seal flush system operation PARTS USED: - Bearing SKF 6312-2RS (Qty: 1) \u2014 \u20b914,200 - Mechanical seal kit MSK-PMP2041 (Qty: 1) \u2014 \u20b928,500",
+      "source": "01_maintenance_work_order_PMP-2041.txt",
+      "excerpt": "Flow rate dropped 12% from baseline. WORK PERFORMED: - Inspected coupling alignment \u2014 found 0.8mm offset (spec: <0.05mm) - Replaced inboard bearing (SKF 6312-2RS) - Balanced impeller \u2014 residual unbala"
+    },
+    {
+      "id": "64a41065-b33c-4e3b-b0fc-b137f053363f",
+      "document_id": "04237b58-188c-419d-b81e-58c08f398a25",
+      "document_name": "01_maintenance_work_order_PMP-2041.txt",
+      "text": "ROOT CAUSE (Preliminary): Coupling misalignment from thermal expansion during startup sequence change in Dec 2023. Related incident: Near-miss NM-2023-047 (see incident report). RECOMMENDATIONS: - Add PMP-2041 to predictive maintenance schedule \u2014 vibration monitoring weekly - Review startup procedure SOP-UNIT2-012 for thermal soak time - Cross-check alignment on PMP-2040 and PMP-2042 (same train)",
+      "source": "01_maintenance_work_order_PMP-2041.txt",
+      "excerpt": "ROOT CAUSE (Preliminary): Coupling misalignment from thermal expansion during startup sequence change in Dec 2023. Related incident: Near-miss NM-2023-047 (see incident report). RECOMMENDATIONS: - Add"
+    },
+    {
+      "id": "cc5c810e-4196-43ec-9c53-b2443e65ed58",
+      "document_id": "04237b58-188c-419d-b81e-58c08f398a25",
+      "document_name": "01_maintenance_work_order_PMP-2041.txt",
+      "text": "REGULATORY REFERENCES: ISO 10816, OISD-STD-118, API 610 STATUS: Closed \u2014 22-Jan-2024 Signed by: Engineer A. Patel",
+      "source": "01_maintenance_work_order_PMP-2041.txt",
+      "excerpt": "REGULATORY REFERENCES: ISO 10816, OISD-STD-118, API 610 STATUS: Closed \u2014 22-Jan-2024 Signed by: Engineer A. Patel"
+    },
+    {
+      "id": "f60a2945-c80e-4e69-bf49-42d1d0395d7c",
+      "document_id": "afd46061-02ef-4a09-a35b-360ee1885a48",
+      "document_name": "02_inspection_report_PMP-2041.txt",
+      "text": "EQUIPMENT INSPECTION REPORT Inspection ID: INS-2024-0156 Equipment Tag: PMP-2041 Inspection Type: Quarterly Mechanical Integrity Date: 10-Mar-2024 Inspector: Inspector M. Reddy Standard: API 610 / OISD-STD-118 FINDINGS: 1. Casing \u2014 No cracks, corrosion within acceptable limits (<0.5mm pitting) 2. Impeller \u2014 Minor cavitation marks on leading edges (monitor) 3.",
+      "source": "02_inspection_report_PMP-2041.txt",
+      "excerpt": "EQUIPMENT INSPECTION REPORT Inspection ID: INS-2024-0156 Equipment Tag: PMP-2041 Inspection Type: Quarterly Mechanical Integrity Date: 10-Mar-2024 Inspector: Inspector M. Reddy Standard: API 610 / OIS"
+    },
+    {
+      "id": "d621a3fa-60ca-4a28-b69c-b9ff588a71c6",
+      "document_id": "afd46061-02ef-4a09-a35b-360ee1885a48",
+      "document_name": "02_inspection_report_PMP-2041.txt",
+      "text": "Bearings \u2014 Replaced Jan 2024; vibration now 1.8 mm/s (NORMAL per ISO 10816) 4. Mechanical Seal \u2014 Flush flow 2.1 GPM (spec: 2.0-2.5 GPM) \u2014 PASS 5. Coupling \u2014 Alignment verified 0.02mm \u2014 PASS 6. Baseplate grouting \u2014 Hairline crack observed on east side; recommend repair Q2 2024 OVERALL CONDITION: Satisfactory \u2014 Fit for continued service NEXT INSPECTION DUE: 10-Jun-2024 COMPLIANCE NOTES:",
+      "source": "02_inspection_report_PMP-2041.txt",
+      "excerpt": "Bearings \u2014 Replaced Jan 2024; vibration now 1.8 mm/s (NORMAL per ISO 10816) 4. Mechanical Seal \u2014 Flush flow 2.1 GPM (spec: 2.0-2.5 GPM) \u2014 PASS 5. Coupling \u2014 Alignment verified 0.02mm \u2014 PASS 6. Basepla"
+    },
+    {
+      "id": "89e3628f-cc65-4f0a-9b31-f90f9be60b9d",
+      "document_id": "afd46061-02ef-4a09-a35b-360ee1885a48",
+      "document_name": "02_inspection_report_PMP-2041.txt",
+      "text": "- Hydro test certificate valid until Aug 2025 (PESO ref: PESO/HT/2023/4412) - Pressure vessel registration current per Factory Act requirements - Non-conformance: Baseplate grouting crack logged as NCR-2024-0034 CROSS-REFERENCES: - Work Order WO-2024-0892 (bearing replacement) - SOP-UNIT2-012 (startup procedure) - OEM Manual: Goulds 3196 MTX Series Approved by: Manager S. Iyer",
+      "source": "02_inspection_report_PMP-2041.txt",
+      "excerpt": "- Hydro test certificate valid until Aug 2025 (PESO ref: PESO/HT/2023/4412) - Pressure vessel registration current per Factory Act requirements - Non-conformance: Baseplate grouting crack logged as NC"
+    },
+    {
+      "id": "0f70c09e-4298-4ac4-82ea-eeb2accf7693",
+      "document_id": "6e892066-7950-4924-b220-edbecfb0bb69",
+      "document_name": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "text": "STANDARD OPERATING PROCEDURE SOP ID: SOP-UNIT2-012 Title: Unit 2 Feed Pump Startup Procedure Revision: 4.2 | Effective Date: 01-Dec-2023 Author: Engineer A. Patel Reviewed by: Supervisor K. Verma SCOPE: Applies to PMP-2040, PMP-2041, PMP-2042 centrifugal feed pumps on Unit 2. PRE-START CHECKS: 1. Verify suction valve fully open, discharge valve 25% open 2.",
+      "source": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "excerpt": "STANDARD OPERATING PROCEDURE SOP ID: SOP-UNIT2-012 Title: Unit 2 Feed Pump Startup Procedure Revision: 4.2 | Effective Date: 01-Dec-2023 Author: Engineer A. Patel Reviewed by: Supervisor K. Verma SCOP"
+    },
+    {
+      "id": "6dc24b05-4fc8-4cdb-858c-0efa0a79df71",
+      "document_id": "6e892066-7950-4924-b220-edbecfb0bb69",
+      "document_name": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "text": "Confirm seal flush system flowing (min 2.0 GPM) 3. Check bearing oil level \u2014 mid sight glass 4. Verify coupling guard in place 5. Confirm motor insulation resistance > 100 M\u03a9 STARTUP SEQUENCE: 1. THERMAL SOAK: Run at minimum flow for minimum 15 minutes before ramping (Critical \u2014 prevents thermal shock and coupling misalignment) 2. Ramp speed to operating point over 5 minutes 3.",
+      "source": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "excerpt": "Confirm seal flush system flowing (min 2.0 GPM) 3. Check bearing oil level \u2014 mid sight glass 4. Verify coupling guard in place 5. Confirm motor insulation resistance > 100 M\u03a9 STARTUP SEQUENCE: 1. THER"
+    },
+    {
+      "id": "91f8c6f3-3555-4943-a133-6dfb4ec21ae5",
+      "document_id": "6e892066-7950-4924-b220-edbecfb0bb69",
+      "document_name": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "text": "Monitor vibration \u2014 alarm at 4.5 mm/s per ISO 10816 4. Log parameters in DCS every 15 minutes for first hour EMERGENCY SHUTDOWN: - Vibration > 7.0 mm/s for >30 seconds - Bearing temperature > 85\u00b0C - Seal flush loss > 60 seconds SAFETY REQUIREMENTS (OISD / Factory Act): - Lockout-tagout (LOTO) mandatory for maintenance - PPE: Safety glasses, gloves, hearing protection in pump alley",
+      "source": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "excerpt": "Monitor vibration \u2014 alarm at 4.5 mm/s per ISO 10816 4. Log parameters in DCS every 15 minutes for first hour EMERGENCY SHUTDOWN: - Vibration > 7.0 mm/s for >30 seconds - Bearing temperature > 85\u00b0C - S"
+    },
+    {
+      "id": "291b8da5-adb2-41ae-a450-343b04c3518e",
+      "document_id": "6e892066-7950-4924-b220-edbecfb0bb69",
+      "document_name": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "text": "- Permit to Work required for any mechanical work RELATED DOCUMENTS: - WO-2024-0892 (alignment issue from insufficient thermal soak) - OEM Manual Goulds 3196 MTX - Emergency Response Plan ERP-UNIT2-001 Approved by: Manager S. Iyer",
+      "source": "03_operating_procedure_SOP-UNIT2-012.txt",
+      "excerpt": "- Permit to Work required for any mechanical work RELATED DOCUMENTS: - WO-2024-0892 (alignment issue from insufficient thermal soak) - OEM Manual Goulds 3196 MTX - Emergency Response Plan ERP-UNIT2-00"
+    },
+    {
+      "id": "7dcc4db0-ffc4-42a7-bbf6-77eec8204995",
+      "document_id": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+      "document_name": "04_near_miss_incident_NM-2023-047.txt",
+      "text": "NEAR-MISS / INCIDENT REPORT Report ID: NM-2023-047 Date: 08-Dec-2023 Reported by: Operator J. Singh Equipment: PMP-2041, PMP-2040 (Unit 2 Feed Train) Classification: Near-Miss \u2014 Potential Equipment Failure EVENT DESCRIPTION: During cold startup after planned shutdown, operator ramped PMP-2041 to full speed within 3 minutes (SOP-UNIT2-012 requires 15-minute thermal soak minimum). Audible knocking",
+      "source": "04_near_miss_incident_NM-2023-047.txt",
+      "excerpt": "NEAR-MISS / INCIDENT REPORT Report ID: NM-2023-047 Date: 08-Dec-2023 Reported by: Operator J. Singh Equipment: PMP-2041, PMP-2040 (Unit 2 Feed Train) Classification: Near-Miss \u2014 Potential Equipment Fa"
+    },
+    {
+      "id": "7ef12875-d1c9-4df2-8e5a-b0ffebad4535",
+      "document_id": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+      "document_name": "04_near_miss_incident_NM-2023-047.txt",
+      "text": "from coupling area. Vibration alarm activated at 6.8 mm/s. Operator executed emergency shutdown per SOP. No injury. No product release. IMMEDIATE ACTIONS: - Pump isolated and tagged out - Maintenance notified \u2014 Work Order WO-2024-0892 opened - Coupling alignment check scheduled ROOT CAUSE ANALYSIS (5-Why): 1. Why vibration? \u2014 Coupling misalignment 2. Why misalignment?",
+      "source": "04_near_miss_incident_NM-2023-047.txt",
+      "excerpt": "from coupling area. Vibration alarm activated at 6.8 mm/s. Operator executed emergency shutdown per SOP. No injury. No product release. IMMEDIATE ACTIONS: - Pump isolated and tagged out - Maintenance "
+    },
+    {
+      "id": "899fccc5-4941-474f-9f52-14593cb4f0d4",
+      "document_id": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+      "document_name": "04_near_miss_incident_NM-2023-047.txt",
+      "text": "\u2014 Thermal differential between motor and pump during rapid ramp 3. Why rapid ramp? \u2014 Operator skipped thermal soak step 4. Why skipped? \u2014 SOP revision 4.2 thermal soak requirement not in operator checklist card 5. Why not on checklist? \u2014 Management of Change (MOC) process incomplete for Rev 4.2 LESSONS LEARNED: - MOC process must update field checklists within 48 hours of SOP revision",
+      "source": "04_near_miss_incident_NM-2023-047.txt",
+      "excerpt": "\u2014 Thermal differential between motor and pump during rapid ramp 3. Why rapid ramp? \u2014 Operator skipped thermal soak step 4. Why skipped? \u2014 SOP revision 4.2 thermal soak requirement not in operator chec"
+    },
+    {
+      "id": "382bb051-4b6a-4eb4-9727-b0c883a5c08f",
+      "document_id": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+      "document_name": "04_near_miss_incident_NM-2023-047.txt",
+      "text": "- Same startup deviation observed on PMP-2040 in Oct 2023 (not formally reported \u2014 systemic gap) - Pattern: 3 of 5 pump failures in Unit 2 linked to startup procedure non-compliance CORRECTIVE ACTIONS: - Update operator checklist cards (Due: 15-Dec-2023) \u2014 COMPLETED - Retrain all Unit 2 operators on SOP-UNIT2-012 Rev 4.2",
+      "source": "04_near_miss_incident_NM-2023-047.txt",
+      "excerpt": "- Same startup deviation observed on PMP-2040 in Oct 2023 (not formally reported \u2014 systemic gap) - Pattern: 3 of 5 pump failures in Unit 2 linked to startup procedure non-compliance CORRECTIVE ACTIONS"
+    },
+    {
+      "id": "9cacf4f8-e12c-428a-8f3e-0474ef518ae4",
+      "document_id": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+      "document_name": "04_near_miss_incident_NM-2023-047.txt",
+      "text": "- Add vibration monitoring interlock to DCS (prevent ramp if soak timer incomplete) REGULATORY: ISO 45001 corrective action tracking, Factory Act incident reporting STATUS: Closed with follow-up audit scheduled Q1 2024 Signed by: Supervisor K. Verma",
+      "source": "04_near_miss_incident_NM-2023-047.txt",
+      "excerpt": "- Add vibration monitoring interlock to DCS (prevent ramp if soak timer incomplete) REGULATORY: ISO 45001 corrective action tracking, Factory Act incident reporting STATUS: Closed with follow-up audit"
+    },
+    {
+      "id": "2e62d0fc-bc72-4dc1-8a7d-ef30d5015b2a",
+      "document_id": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+      "document_name": "05_compliance_audit_Q1_2024.txt",
+      "text": "REGULATORY COMPLIANCE CHECKLIST \u2014 Q1 2024 Document ID: COMP-AUDIT-2024-Q1 Prepared by: Quality Manager P. Nair Frameworks: ISO 9001, ISO 45001, OISD, PESO, Factory Act, CPCB Environmental COMPLIANCE STATUS SUMMARY: ISO 9001 \u2014 Quality Management System \u2713 Document control procedure in place (QMS-DOC-001) \u2713 Internal audit completed Jan 2024 \u2014 2 minor findings",
+      "source": "05_compliance_audit_Q1_2024.txt",
+      "excerpt": "REGULATORY COMPLIANCE CHECKLIST \u2014 Q1 2024 Document ID: COMP-AUDIT-2024-Q1 Prepared by: Quality Manager P. Nair Frameworks: ISO 9001, ISO 45001, OISD, PESO, Factory Act, CPCB Environmental COMPLIANCE S"
+    },
+    {
+      "id": "0609a247-b8fd-4511-af23-d254907d5e79",
+      "document_id": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+      "document_name": "05_compliance_audit_Q1_2024.txt",
+      "text": "\u2717 Management review minutes for Q4 2023 \u2014 MISSING (Gap: MRC-2024-001) \u2713 Non-conformance handling \u2014 NCR-2024-0034 logged for PMP-2041 grouting ISO 45001 \u2014 Occupational Health & Safety \u2713 Hazard identification register updated \u2713 Risk assessment for Unit 2 pump alley \u2014 current \u2717 Corrective action tracking for NM-2023-047 \u2014 overdue by 14 days (Gap: CAP-2024-002)",
+      "source": "05_compliance_audit_Q1_2024.txt",
+      "excerpt": "\u2717 Management review minutes for Q4 2023 \u2014 MISSING (Gap: MRC-2024-001) \u2713 Non-conformance handling \u2014 NCR-2024-0034 logged for PMP-2041 grouting ISO 45001 \u2014 Occupational Health & Safety \u2713 Hazard identifi"
+    },
+    {
+      "id": "b4c1b48b-a8c9-46dc-958c-e267ddae9bcf",
+      "document_id": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+      "document_name": "05_compliance_audit_Q1_2024.txt",
+      "text": "\u2713 Emergency response plan ERP-UNIT2-001 \u2014 reviewed and current OISD Standards \u2713 Fire and gas detection systems \u2014 calibrated Jan 2024 \u2713 Permit to Work system \u2014 active \u2713 Hazardous area classification drawings \u2014 current \u2717 Emergency shutdown procedure drill \u2014 last conducted 8 months ago (Gap: OISD-DRILL-001) PESO \u2014 Pressure Equipment \u2713 PMP-2041 hydro test certificate PESO/HT/2023/4412 \u2014 valid",
+      "source": "05_compliance_audit_Q1_2024.txt",
+      "excerpt": "\u2713 Emergency response plan ERP-UNIT2-001 \u2014 reviewed and current OISD Standards \u2713 Fire and gas detection systems \u2014 calibrated Jan 2024 \u2713 Permit to Work system \u2014 active \u2713 Hazardous area classification dr"
+    },
+    {
+      "id": "843a7fba-558e-432d-b3a1-c565132fc8d2",
+      "document_id": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+      "document_name": "05_compliance_audit_Q1_2024.txt",
+      "text": "\u2713 Pressure vessel inspection schedule \u2014 current \u2717 Leak test records for Unit 2 header \u2014 incomplete for 2023 (Gap: PESO-LT-003) Factory Act, 1948 \u2713 Workplace safety procedures documented \u2713 First aid stations stocked and inspected monthly \u2713 Incident reporting process \u2014 NM-2023-047 logged within 24 hours \u2717 Working hours register for contract workers \u2014 incomplete (Gap: FA-WH-004)",
+      "source": "05_compliance_audit_Q1_2024.txt",
+      "excerpt": "\u2713 Pressure vessel inspection schedule \u2014 current \u2717 Leak test records for Unit 2 header \u2014 incomplete for 2023 (Gap: PESO-LT-003) Factory Act, 1948 \u2713 Workplace safety procedures documented \u2713 First aid st"
+    },
+    {
+      "id": "809dbfb5-9401-4b2b-86ef-384b47b2762c",
+      "document_id": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+      "document_name": "05_compliance_audit_Q1_2024.txt",
+      "text": "Environmental (CPCB/SPCB) \u2713 Effluent treatment procedure \u2014 operating within limits \u2717 Emission monitoring records \u2014 missing December 2023 data (Gap: ENV-EM-005) \u2713 Waste disposal log \u2014 current AUDIT READINESS SCORE: 72% \u2014 7 gaps identified requiring corrective action before external audit. Approved by: Manager S. Iyer | Date: 05-Mar-2024",
+      "source": "05_compliance_audit_Q1_2024.txt",
+      "excerpt": "Environmental (CPCB/SPCB) \u2713 Effluent treatment procedure \u2014 operating within limits \u2717 Emission monitoring records \u2014 missing December 2023 data (Gap: ENV-EM-005) \u2713 Waste disposal log \u2014 current AUDIT REA"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "04237b58-188c-419d-b81e-58c08f398a25",
+        "label": "01_maintenance_work_order_PMP-2041.txt",
+        "type": "document"
+      },
+      {
+        "id": "ISO 10816",
+        "label": "ISO 10816",
+        "type": "regulatory"
+      },
+      {
+        "id": "API 610",
+        "label": "API 610",
+        "type": "regulatory"
+      },
+      {
+        "id": "WO-2024",
+        "label": "WO-2024",
+        "type": "code"
+      },
+      {
+        "id": "PMP-2041",
+        "label": "PMP-2041",
+        "type": "code"
+      },
+      {
+        "id": "NM-2023",
+        "label": "NM-2023",
+        "type": "code"
+      },
+      {
+        "id": "PMP-2040",
+        "label": "PMP-2040",
+        "type": "code"
+      },
+      {
+        "id": "PMP-2042",
+        "label": "PMP-2042",
+        "type": "code"
+      },
+      {
+        "id": "STD-118",
+        "label": "STD-118",
+        "type": "code"
+      },
+      {
+        "id": "\u20b914,200",
+        "label": "\u20b914,200",
+        "type": "money"
+      },
+      {
+        "id": "\u20b928,500",
+        "label": "\u20b928,500",
+        "type": "money"
+      },
+      {
+        "id": "15-Jan-2024",
+        "label": "15-Jan-2024",
+        "type": "date"
+      },
+      {
+        "id": "22-Jan-2024",
+        "label": "22-Jan-2024",
+        "type": "date"
+      },
+      {
+        "id": "Prepared by: Technician R. Sharma",
+        "label": "Prepared by: Technician R. Sharma",
+        "type": "person"
+      },
+      {
+        "id": "Approved by: Supervisor K. Verma",
+        "label": "Approved by: Supervisor K. Verma",
+        "type": "person"
+      },
+      {
+        "id": "Signed by: Engineer A. Patel",
+        "label": "Signed by: Engineer A. Patel",
+        "type": "person"
+      },
+      {
+        "id": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "label": "02_inspection_report_PMP-2041.txt",
+        "type": "document"
+      },
+      {
+        "id": "INS-2024",
+        "label": "INS-2024",
+        "type": "code"
+      },
+      {
+        "id": "NCR-2024",
+        "label": "NCR-2024",
+        "type": "code"
+      },
+      {
+        "id": "10-Mar-2024",
+        "label": "10-Mar-2024",
+        "type": "date"
+      },
+      {
+        "id": "10-Jun-2024",
+        "label": "10-Jun-2024",
+        "type": "date"
+      },
+      {
+        "id": "Inspector: Inspector M. Reddy",
+        "label": "Inspector: Inspector M. Reddy",
+        "type": "person"
+      },
+      {
+        "id": "Approved by: Manager S. Iyer",
+        "label": "Approved by: Manager S. Iyer",
+        "type": "person"
+      },
+      {
+        "id": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "label": "03_operating_procedure_SOP-UNIT2-012.txt",
+        "type": "document"
+      },
+      {
+        "id": "01-Dec-2023",
+        "label": "01-Dec-2023",
+        "type": "date"
+      },
+      {
+        "id": "Author: Engineer A. Patel",
+        "label": "Author: Engineer A. Patel",
+        "type": "person"
+      },
+      {
+        "id": "Reviewed by: Supervisor K. Verma",
+        "label": "Reviewed by: Supervisor K. Verma",
+        "type": "person"
+      },
+      {
+        "id": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "label": "04_near_miss_incident_NM-2023-047.txt",
+        "type": "document"
+      },
+      {
+        "id": "ISO 45001",
+        "label": "ISO 45001",
+        "type": "regulatory"
+      },
+      {
+        "id": "08-Dec-2023",
+        "label": "08-Dec-2023",
+        "type": "date"
+      },
+      {
+        "id": "15-Dec-2023",
+        "label": "15-Dec-2023",
+        "type": "date"
+      },
+      {
+        "id": "Reported by: Operator J. Singh",
+        "label": "Reported by: Operator J. Singh",
+        "type": "person"
+      },
+      {
+        "id": "Signed by: Supervisor K. Verma",
+        "label": "Signed by: Supervisor K. Verma",
+        "type": "person"
+      },
+      {
+        "id": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "label": "05_compliance_audit_Q1_2024.txt",
+        "type": "document"
+      },
+      {
+        "id": "ISO 9001",
+        "label": "ISO 9001",
+        "type": "regulatory"
+      },
+      {
+        "id": "AUDIT-2024",
+        "label": "AUDIT-2024",
+        "type": "code"
+      },
+      {
+        "id": "DOC-001",
+        "label": "DOC-001",
+        "type": "code"
+      },
+      {
+        "id": "MRC-2024",
+        "label": "MRC-2024",
+        "type": "code"
+      },
+      {
+        "id": "CAP-2024",
+        "label": "CAP-2024",
+        "type": "code"
+      },
+      {
+        "id": "DRILL-001",
+        "label": "DRILL-001",
+        "type": "code"
+      },
+      {
+        "id": "LT-003",
+        "label": "LT-003",
+        "type": "code"
+      },
+      {
+        "id": "WH-004",
+        "label": "WH-004",
+        "type": "code"
+      },
+      {
+        "id": "EM-005",
+        "label": "EM-005",
+        "type": "code"
+      },
+      {
+        "id": "05-Mar-2024",
+        "label": "05-Mar-2024",
+        "type": "date"
+      },
+      {
+        "id": "Prepared by: Quality Manager P.",
+        "label": "Prepared by: Quality Manager P.",
+        "type": "person"
+      }
+    ],
+    "edges": [
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "ISO 10816",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "API 610",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "WO-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "PMP-2041",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "NM-2023",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "PMP-2040",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "PMP-2042",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "STD-118",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "\u20b914,200",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "\u20b928,500",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "15-Jan-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "22-Jan-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "Prepared by: Technician R. Sharma",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "Approved by: Supervisor K. Verma",
+        "label": "mentions"
+      },
+      {
+        "source": "04237b58-188c-419d-b81e-58c08f398a25",
+        "target": "Signed by: Engineer A. Patel",
+        "label": "mentions"
+      },
+      {
+        "source": "PMP-2040",
+        "target": "PMP-2042",
+        "label": "co_occurs"
+      },
+      {
+        "source": "ISO 10816",
+        "target": "API 610",
+        "label": "co_occurs"
+      },
+      {
+        "source": "ISO 10816",
+        "target": "STD-118",
+        "label": "co_occurs"
+      },
+      {
+        "source": "API 610",
+        "target": "STD-118",
+        "label": "co_occurs"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "API 610",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "ISO 10816",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "INS-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "PMP-2041",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "STD-118",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "NCR-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "WO-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "10-Mar-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "10-Jun-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "Inspector: Inspector M. Reddy",
+        "label": "mentions"
+      },
+      {
+        "source": "afd46061-02ef-4a09-a35b-360ee1885a48",
+        "target": "Approved by: Manager S. Iyer",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "ISO 10816",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "PMP-2040",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "PMP-2041",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "PMP-2042",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "WO-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "01-Dec-2023",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "Author: Engineer A. Patel",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "Reviewed by: Supervisor K. Verma",
+        "label": "mentions"
+      },
+      {
+        "source": "6e892066-7950-4924-b220-edbecfb0bb69",
+        "target": "Approved by: Manager S. Iyer",
+        "label": "mentions"
+      },
+      {
+        "source": "PMP-2040",
+        "target": "PMP-2041",
+        "label": "co_occurs"
+      },
+      {
+        "source": "PMP-2041",
+        "target": "PMP-2042",
+        "label": "co_occurs"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "ISO 45001",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "NM-2023",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "PMP-2041",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "PMP-2040",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "WO-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "08-Dec-2023",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "15-Dec-2023",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "Reported by: Operator J. Singh",
+        "label": "mentions"
+      },
+      {
+        "source": "abfb31bd-eca6-434d-ba4e-e575934db51c",
+        "target": "Signed by: Supervisor K. Verma",
+        "label": "mentions"
+      },
+      {
+        "source": "PMP-2041",
+        "target": "PMP-2040",
+        "label": "co_occurs"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "ISO 9001",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "ISO 45001",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "AUDIT-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "DOC-001",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "MRC-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "NCR-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "PMP-2041",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "NM-2023",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "CAP-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "DRILL-001",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "LT-003",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "WH-004",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "EM-005",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "05-Mar-2024",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "Prepared by: Quality Manager P.",
+        "label": "mentions"
+      },
+      {
+        "source": "2375ce4c-f463-4094-af84-e4e6b6bae295",
+        "target": "Approved by: Manager S. Iyer",
+        "label": "mentions"
+      },
+      {
+        "source": "ISO 9001",
+        "target": "ISO 45001",
+        "label": "co_occurs"
+      },
+      {
+        "source": "NCR-2024",
+        "target": "PMP-2041",
+        "label": "co_occurs"
+      },
+      {
+        "source": "NM-2023",
+        "target": "CAP-2024",
+        "label": "co_occurs"
+      }
+    ]
+  },
+  "query_count": 1
+}
